@@ -6,6 +6,22 @@
 
 body {
     min-height: 100dvh;
+    background-color: var(--bg-color);
+}
+
+:root{
+    --bg-color: #252525;
+    --bg-color-secondary: #454545;
+
+    --text-color: #d1d1d1;
+    --text-color-dark: #838383;
+
+    --accent-color: #eda200;
+}
+
+@font-face {
+    font-family: "Veteran Typewriter";
+    src: url("../fonts/veteran_typewriter.zip");
 }
 
 #accueil{
