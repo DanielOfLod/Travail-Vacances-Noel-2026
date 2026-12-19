@@ -2,6 +2,28 @@
     session_start();
     $title = "Accueil";
     $nav = "accueil";
-    require "./header.php";
+    require "./includes/header.php";
 ?>
 
+<div id="accueil">
+    <img src="./images/BG_accueil.png" alt="Image de fond d'accueil">
+    
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php 
+    require "./includes/footer.php"
+?>
