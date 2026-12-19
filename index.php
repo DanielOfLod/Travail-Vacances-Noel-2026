@@ -7,10 +7,11 @@
 
 <div id="accueil">
     <img src="./images/BG_accueil.png" alt="Image de fond d'accueil">
-    
+    sfgfdgds
 </div>
 
 
+<!-- POUR DEVELOPPEMENT -->
 
 
 

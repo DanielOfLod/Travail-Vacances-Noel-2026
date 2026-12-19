@@ -7,6 +7,7 @@
 body {
     min-height: 100dvh;
     background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 :root{
@@ -16,20 +17,39 @@ body {
     --text-color: #d1d1d1;
     --text-color-dark: #838383;
 
-    --accent-color: #eda200;
+    --accent-color: #ec9500;
 }
 
 @font-face {
     font-family: "Veteran Typewriter";
-    src: url("../fonts/veteran_typewriter.zip");
+    src: url("../fonts/veteran_typewriter.ttf");
 }
 
 #accueil{
     height: 300px;
-    background-color: red;
+    font-family: "Veteran Typewriter";
+    
     img{
         width: 100%;
         margin: 0;
         filter: brightness(20%) blur(3px);
+    }
+}
+
+.navbar{
+    height: 5rem;
+    padding: 0% 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* DEBUG */
+    background-color: var(--accent-color);
+    
+    nav{
+        display: flex;
+        a{
+            flex-shrink: 0;
+            
+        }
     }
 }
