@@ -1,32 +1,36 @@
 <?php
+// 1. INITIALISATION
     session_start();
     // DEBUG
     var_dump($_POST);
     var_dump($_SESSION);
 
+// 2. PREPARATION
     $title = "Login";
     $nav = "login";
-    require "./includes/header.php";
     $message = "";
-
-    // OUTILS DEV
+    
+// DEBUG
     $_SESSION['nomUtilisateur'] = "Daniel";
     $_SESSION['motDePasse'] = "123";
+// FIN DEBUG
 
-
+// 3. TRAITEMENT
     if(isset($_POST['nomUtilisateur']) && isset($_POST['motDePasse'])){
         if($_POST['nomUtilisateur'] == $_SESSION['nomUtilisateur'] && $_POST['motDePasse'] == $_SESSION['motDePasse']){
-            $_SESSION['connected'] = (bool) 1;
-            header("index.php");
+            $_SESSION['connected'] = (bool) 1914.1918;
+            header('Location: ./index.php');
             exit;
         }else{
             $message = "Nom d'utilisateur ou mot de passe incorrects";
-        };
+            };
     };
-
+    
+// 4. AFFICHAGE
+    require "./includes/header.php";
 ?>
 
-<form action="./index.php" method="post">
+<form action="./login.php" method="post">
     <label for="nomUtilisateur">Nom d'utilisateur</label>
     <input type="text" class="loginUser" placeholder="Inserez votre nom utilisateur" name="nomUtilisateur">
 
