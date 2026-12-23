@@ -1,30 +1,43 @@
 <?php
     session_start();
+    // DEBUG
+    var_dump($_POST);
+    var_dump($_SESSION);
+
     $title = "Login";
     $nav = "login";
     require "./includes/header.php";
     $message = "";
 
+    // OUTILS DEV
+    $_SESSION['nomUtilisateur'] = "Daniel";
+    $_SESSION['motDePasse'] = "123";
+
+
     if(isset($_POST['nomUtilisateur']) && isset($_POST['motDePasse'])){
-        if($_POST['nomUtilisateur'] == $_SESSION['nom'])
-    }else{
-        $message = "Aucun compte à ce nom"
-    }
+        if($_POST['nomUtilisateur'] == $_SESSION['nomUtilisateur'] && $_POST['motDePasse'] == $_SESSION['motDePasse']){
+            $_SESSION['connected'] = (bool) 1;
+            header("index.php");
+            exit;
+        }else{
+            $message = "Nom d'utilisateur ou mot de passe incorrects";
+        };
+    };
 
 ?>
 
-<form action="./profile.php" method="post">
+<form action="./index.php" method="post">
     <label for="nomUtilisateur">Nom d'utilisateur</label>
-    <input type="text" class="formInput" placeholder="Doit contenir entre 4 et 18 caractères" name="nomUtilisateur">
+    <input type="text" class="loginUser" placeholder="Inserez votre nom utilisateur" name="nomUtilisateur">
 
-    <label for="email">Email</label>
-    <input type="email" class="formInput" placeholder="exemple@email.com">
+    <label for="motDePasse">Mot de passe</label>
+    <input type="password" class="loginMDP" placeholder="Mot de passe" name="motDePasse">
 
-    <label for="motDePasse">Choisissez un mot de passe</label>
-    <input type="password" class="formInput" placeholder="Doit contenir au moins un chiffre et un caractère spécial" name="motDePasse">
-    
-    <label for="confirmerMotDePasse">Confirmez votre un mot de passe</label>
-    <input type="password" class="formInput" placeholder="Notez à nouveau le mot de passe choisi" name="confirmerMotDePasse">
+    <button type="submit" class="loginbBtnSubmit">Se Connecter</button>
+
+    <?php
+        echo $message;
+    ?>
 
 </form>
 

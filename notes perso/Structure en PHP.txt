@@ -1,0 +1,6 @@
+Etapes pour le formulaire login:
+1. L'utilisateur tape ses infos
+2. Il clique sur envoyer
+3. Il est renvoyé vers l'accueil et est connecté.
+
+1.1. Infos récupérées par la méthode post du formulaire. Qui va alors envoyer toutes les infos vers les variables?
