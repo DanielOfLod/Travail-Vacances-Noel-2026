@@ -18,6 +18,7 @@ body {
     --text-color-dark: #838383;
 
     --accent-color: #ec9500;
+    --accent-color-dark: #d35800;
 }
 
 @font-face {
@@ -47,10 +48,22 @@ body {
     
     nav{
         display: flex;
+        justify-content: space-around;
+        /* background-color: red; */
         a{
+            font-size: 1.2rem;
             flex-shrink: 0;
-            
+            text-decoration: none;
+            font-family: 'Veteran Typewriter';
+            color: whitesmoke;
+            transition: .3s;
+            margin-inline: .5rem;
         }
+            a:hover{
+                transform: scale(1.1);
+                color: var(--accent-color-dark);
+                transition: .3s;
+            }
     }
 }
 
