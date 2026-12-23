@@ -1,9 +1,6 @@
 <?php
 // 1. INITIALISATION
     session_start();
-    // DEBUG
-    var_dump($_POST);
-    var_dump($_SESSION);
 
 // 2. PREPARATION
     $title = "Login";
@@ -27,21 +24,28 @@
     };
     
 // 4. AFFICHAGE
+    // DEBUG
+    var_dump($_POST);
+    var_dump($_SESSION);
+
     require "./includes/header.php";
+    
 ?>
 
-<form action="./login.php" method="post">
-    <label for="nomUtilisateur">Nom d'utilisateur</label>
-    <input type="text" class="loginUser" placeholder="Inserez votre nom utilisateur" name="nomUtilisateur">
+<form action="./login.php" method="post" >
+    <div class="login">
+        <label for="nomUtilisateur">Nom d'utilisateur</label>
+        <input type="text" class="loginUser" placeholder="Inserez votre nom utilisateur" name="nomUtilisateur">
+        
+        <label for="motDePasse">Mot de passe</label>
+        <input type="password" class="loginMDP" placeholder="Mot de passe" name="motDePasse">
 
-    <label for="motDePasse">Mot de passe</label>
-    <input type="password" class="loginMDP" placeholder="Mot de passe" name="motDePasse">
+        <button type="submit" class="loginbBtnSubmit">Se Connecter</button>
 
-    <button type="submit" class="loginbBtnSubmit">Se Connecter</button>
-
-    <?php
+        <?php
         echo $message;
-    ?>
+        ?>
+    </div>
 
 </form>
 

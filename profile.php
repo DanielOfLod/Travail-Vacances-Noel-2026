@@ -1,5 +1,5 @@
 <?php
     session_start();
-    $title = "Profil";
+    $title = "Mon Profile";
     $nav = "profile"
 ?>
