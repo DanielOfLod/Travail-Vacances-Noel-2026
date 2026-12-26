@@ -4,7 +4,7 @@
     $nav = "profile";
 
 
-    // AFFICHAGE
+    // 4. AFFICHAGE
     require "./includes/header.php";
 ?>
 
