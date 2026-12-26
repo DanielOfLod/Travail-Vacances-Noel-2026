@@ -5,12 +5,23 @@
 // 2. PREPARATION
     $title = "Addition";
     $nav = "addition";
-    $resultat = "0";
+    if(isset($_SESSION['resultats'])){
+        $resultat = "0";
+    }
+    $historiqueResultats = [];
+    if(isset($_SESSION['historiqueResultats'])){
+        $historiqueResultats = $_SESSION['historiqueResultats'];
+    };
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
-        if(is_int($_POST['nbr1']) && is_int($_POST['nbr2'])){
+        if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             $resultat = $_POST['nbr1'] + $_POST['nbr2'];
+            $_SESSION['resultats'] = $resultat;
+            $historiqueResultats[] = $resultat;
+            $_SESSION['historiqueResultats'] = $historiqueResultats;
+            header('Location: ./addition.php');
+            exit;
         }else{
             $resultat = "Erreur";
         };
@@ -27,10 +38,21 @@
     <label for="nbr2">Second nombre</label>
     <input type="number" name="nbr2">
 
-    <button type="submit"></button>
+    <button type="submit">Calculer</button>
+
+    Historique: 
+<?php 
+
+foreach($historiqueResultats as $valeur){
+    echo $valeur . "\n";    
+}
+
+?>
 </form>
 
-Résultat = <?php $resultat ?>
+Résultat = <?php echo $_SESSION['resultats'] ?>
+
+
 
 
 
@@ -39,6 +61,7 @@ Résultat = <?php $resultat ?>
     // DEBUG
     var_dump($resultat);
     var_dump($_POST);
+    var_dump($historiqueResultats);
 
     // FIN DEBUG
     require "./includes/footer.php";
