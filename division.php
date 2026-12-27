@@ -1,0 +1,79 @@
+<?php
+// 1. INITIALISATION
+    session_start();
+
+// 2. PREPARATION
+    $title = "Division";
+    $nav = "division";
+    if(isset($_SESSION['resultatDiv'])){
+            $resultat = $_SESSION['resultatDiv'];
+    }else{
+        $resultat = 0;
+    }
+    $historiqueResultatsDiv = [];
+    if(isset($_SESSION['historiqueResultatsDiv'])){
+        $historiqueResultatsDiv = $_SESSION['historiqueResultatsDiv'];
+    };
+
+// 3. TRAITEMENT
+    if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
+        if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
+            if($_POST['nbr2'] != 0){
+                $resultat = $_POST['nbr1'] / $_POST['nbr2'];
+                $_SESSION['resultatDiv'] = $resultat;
+                $historiqueResultatsDiv[] = $resultat;
+                $_SESSION['historiqueResultatsDiv'] = $historiqueResultatsDiv;
+                header('Location: ./division.php');
+                exit;
+            }else{
+                $resultat = "Malheur à celui dont le coeur désire diviser par 0!";
+                $_SESSION['resultatDiv'] = $resultat;
+                $historiqueResultatsDiv[] = "Blasphème";
+                $_SESSION['historiqueResultatsDiv'] = $historiqueResultatsDiv;
+                header('Location: ./division.php');
+                exit;
+            };
+        }else{
+            $resultat = "Erreur";
+        };
+    };
+
+// 4. AFFICHAGE
+    require "./includes/header.php";
+?>
+
+<form action="./division.php" method="post">
+    <label for="nbr2">Premier nombre</label>
+    <input type="number" name="nbr1">
+
+    <label for="nbr2">Second nombre</label>
+    <input type="number" name="nbr2">
+
+    <button type="submit">Calculer</button>
+
+    Historique: 
+<?php 
+
+foreach($historiqueResultatsDiv as $valeur){
+    echo $valeur . "\n";    
+}
+
+?>
+</form>
+
+Résultat = <?php echo $resultat ?>
+
+
+
+
+
+
+<?php
+    // DEBUG
+    // var_dump($resultat);
+    // var_dump($_POST);
+    // var_dump($historiqueResultatsDiv);
+    // FIN DEBUG
+
+    require "./includes/footer.php";
+?>

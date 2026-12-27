@@ -18,7 +18,7 @@
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
-            $resultat = $_POST['nbr1'] + $_POST['nbr2'];
+            $resultat = $_POST['nbr1'] * $_POST['nbr2'];
             $_SESSION['resultatMul'] = $resultat;
             $historiqueResultatsMul[] = $resultat;
             $_SESSION['historiqueResultatsMul'] = $historiqueResultatsMul;
