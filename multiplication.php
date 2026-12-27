@@ -5,23 +5,23 @@
 // 2. PREPARATION
     $title = "Multiplication";
     $nav = "multiplication";
-    if(isset($_SESSION['resultatMultiplication'])){
-        $resultat = $_SESSION['resultatMultiplication'];
+    if(isset($_SESSION['resultatMul'])){
+        $resultat = $_SESSION['resultatMul'];
     }else{
         $resultat = 0;
     }
-    $historiqueResultatsMultiplication = [];
-    if(isset($_SESSION['historiqueResultatsMultiplication'])){
-        $historiqueResultatsMultiplication = $_SESSION['historiqueResultatsMultiplication'];
+    $historiqueResultatsMul = [];
+    if(isset($_SESSION['historiqueResultatsMul'])){
+        $historiqueResultatsMul = $_SESSION['historiqueResultatsMul'];
     };
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             $resultat = $_POST['nbr1'] + $_POST['nbr2'];
-            $_SESSION['resultatMultiplication'] = $resultat;
-            $historiqueResultatsMultiplication[] = $resultat;
-            $_SESSION['historiqueResultatsMultiplication'] = $historiqueResultatsMultiplication;
+            $_SESSION['resultatMul'] = $resultat;
+            $historiqueResultatsMul[] = $resultat;
+            $_SESSION['historiqueResultatsMul'] = $historiqueResultatsMul;
             header('Location: ./multiplication.php');
             exit;
         }else{
@@ -45,7 +45,7 @@
     Historique: 
 <?php 
 
-foreach($historiqueResultatsMultiplication as $valeur){
+foreach($historiqueResultatsMul as $valeur){
     echo $valeur . "\n";    
 }
 
@@ -63,7 +63,7 @@ Résultat = <?php echo $resultat ?>
     // DEBUG
     // var_dump($resultat);
     // var_dump($_POST);
-    // var_dump($historiqueResultatsMultiplication);
+    // var_dump($historiqueResultatsMul);
     // FIN DEBUG
 
     require "./includes/footer.php";
