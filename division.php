@@ -6,7 +6,7 @@
     $title = "Division";
     $nav = "division";
     if(isset($_SESSION['resultatDiv'])){
-            $resultat = $_SESSION['resultatDiv'];
+        $resultat = $_SESSION['resultatDiv'];
     }else{
         $resultat = 0;
     }
@@ -22,6 +22,7 @@
                 $resultat = $_POST['nbr1'] / $_POST['nbr2'];
                 $_SESSION['resultatDiv'] = $resultat;
                 $historiqueResultatsDiv[] = $resultat;
+                $_SESSION['gifDivPar0'] = false;
                 $_SESSION['historiqueResultatsDiv'] = $historiqueResultatsDiv;
                 header('Location: ./division.php');
                 exit;
@@ -30,6 +31,7 @@
                 $_SESSION['resultatDiv'] = $resultat;
                 $historiqueResultatsDiv[] = "Blasphème";
                 $_SESSION['historiqueResultatsDiv'] = $historiqueResultatsDiv;
+                $_SESSION['gifDivPar0'] = true;
                 header('Location: ./division.php');
                 exit;
             };
@@ -51,6 +53,13 @@
 
     <button type="submit">Calculer</button>
 
+    Résultat = <?php echo $resultat ?>
+    <?php 
+        if($_SESSION['gifDivPar0'] == true){
+            ?> <img src="./images/priest.gif" alt="Gif de prêtre"> <?php
+        }
+    ?>
+
     Historique: 
 <?php 
 
@@ -61,7 +70,6 @@ foreach($historiqueResultatsDiv as $valeur){
 ?>
 </form>
 
-Résultat = <?php echo $resultat ?>
 
 
 
