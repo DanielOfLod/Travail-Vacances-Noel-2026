@@ -9,9 +9,9 @@
 
         </div>
         <nav>
-            <a href="./index.php">Accueil</a>
-            <a href="./login.php">Login</a>
-            <a href="./profile.php">Profil</a>
+            <a href="./index.php">Home</a>
+            <a href="./sessionActuelle.php">Debug</a>
+            <a href="./resetSessions.php">Reset</a>
         </nav>
     </div>
 </footer>

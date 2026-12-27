@@ -1,7 +1,7 @@
 <?php
     session_start();
     $title = "DEBUG";
-
+    $nav = "sessionActuelle";
 
 
     // AFFICHAGE
@@ -9,9 +9,12 @@
 ?>
 
 Session de Addition:
-<?php
-    var_dump($_SESSION);
-?>
+<fieldset>
+    <?php
+        var_dump($_SESSION['sessionAddition']['resultat']);
+        var_dump($_SESSION['sessionAddition']['historique']);
+    ?>
+</fieldset>
 
 
 

@@ -42,6 +42,8 @@
 
     <button type="submit">Calculer</button>
 
+    Résultat = <?php echo $resultat ?>
+    
     Historique: 
 <?php 
 
@@ -52,7 +54,6 @@ foreach($historiqueResultatsSou as $valeur){
 ?>
 </form>
 
-Résultat = <?php echo $resultat ?>
 
 
 

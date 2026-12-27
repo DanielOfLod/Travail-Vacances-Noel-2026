@@ -3,25 +3,29 @@
     session_start();
 
 // 2. PREPARATION
+    if(!isset($_SESSION['sessionAddition'])){
+        $_SESSION['sessionAddition']['resultat'] = 0;
+        $_SESSION['sessionAddition']['historique'] = [];
+    };
     $title = "Addition";
     $nav = "addition";
-    if(isset($_SESSION['resultatAdd'])){
-        $resultat = $_SESSION['resultatAdd'];
+    if(isset($_SESSION['sessionAddition']['resultat'])){
+        $resultat = $_SESSION['sessionAddition']['resultat'];
     }else{
         $resultat = 0;
     }
     $historiqueResultatsAdd = [];
-    if(isset($_SESSION['historiqueResultatsAdd'])){
-        $historiqueResultatsAdd = $_SESSION['historiqueResultatsAdd'];
+    if(isset($_SESSION['sessionAddition']['historique'])){
+        $historiqueResultatsAdd = $_SESSION['sessionAddition']['historique'];
     };
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             $resultat = $_POST['nbr1'] + $_POST['nbr2'];
-            $_SESSION['resultatAdd'] = $resultat;
+            $_SESSION['sessionAddition']['resultat'] = $resultat;
             $historiqueResultatsAdd[] = $resultat;
-            $_SESSION['historiqueResultatsAdd'] = $historiqueResultatsAdd;
+            $_SESSION['sessionAddition']['historique'] = $historiqueResultatsAdd;
             header('Location: ./addition.php');
             exit;
         }else{
@@ -41,6 +45,8 @@
     <input type="number" name="nbr2">
 
     <button type="submit">Calculer</button>
+    
+    Résultat = <?php echo $resultat ?>
 
     Historique: 
 <?php 
@@ -52,7 +58,6 @@ foreach($historiqueResultatsAdd as $valeur){
 ?>
 </form>
 
-Résultat = <?php echo $resultat ?>
 
 
 
