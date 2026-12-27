@@ -5,21 +5,23 @@
 // 2. PREPARATION
     $title = "Addition";
     $nav = "addition";
-    if(isset($_SESSION['resultats'])){
-        $resultat = "0";
+    if(isset($_SESSION['resultatAddition'])){
+        $resultat = $_SESSION['resultatAddition'];
+    }else{
+        $resultat = 0;
     }
-    $historiqueResultats = [];
-    if(isset($_SESSION['historiqueResultats'])){
-        $historiqueResultats = $_SESSION['historiqueResultats'];
+    $historiqueResultatsAddition = [];
+    if(isset($_SESSION['historiqueResultatsAddition'])){
+        $historiqueResultatsAddition = $_SESSION['historiqueResultatsAddition'];
     };
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             $resultat = $_POST['nbr1'] + $_POST['nbr2'];
-            $_SESSION['resultats'] = $resultat;
-            $historiqueResultats[] = $resultat;
-            $_SESSION['historiqueResultats'] = $historiqueResultats;
+            $_SESSION['resultatAddition'] = $resultat;
+            $historiqueResultatsAddition[] = $resultat;
+            $_SESSION['historiqueResultatsAddition'] = $historiqueResultatsAddition;
             header('Location: ./addition.php');
             exit;
         }else{
@@ -43,14 +45,14 @@
     Historique: 
 <?php 
 
-foreach($historiqueResultats as $valeur){
+foreach($historiqueResultatsAddition as $valeur){
     echo $valeur . "\n";    
 }
 
 ?>
 </form>
 
-Résultat = <?php echo $_SESSION['resultats'] ?>
+Résultat = <?php echo $resultat ?>
 
 
 
@@ -59,10 +61,10 @@ Résultat = <?php echo $_SESSION['resultats'] ?>
 
 <?php
     // DEBUG
-    var_dump($resultat);
-    var_dump($_POST);
-    var_dump($historiqueResultats);
-
+    // var_dump($resultat);
+    // var_dump($_POST);
+    // var_dump($historiqueResultatsAddition);
     // FIN DEBUG
+
     require "./includes/footer.php";
 ?>

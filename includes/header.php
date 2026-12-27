@@ -17,12 +17,13 @@
 
             </div>
             <nav>
-                <a href="./index.php">Accueil</a>
-                <a href="./login.php">Login</a>
-                <a href="./profile.php">Profile</a>
-                <a href="./addition.php">Addition</a>
-                <a href="./sessionActuelle.php">Session Actuelle</a>
-                <a href="./resetSessions.php">Reset Sessions</a>
+                <a href="./index.php" class="<?php if ($nav === "accueil"): ?>active<?php endif; ?>">Accueil</a>
+                <a href="./login.php" class="<?php if ($nav === "login"): ?>active<?php endif; ?>">Login</a>
+                <a href="./profile.php" class="<?php if ($nav === "profile"): ?>active<?php endif; ?>">Profile</a>
+                <a href="./addition.php" class="<?php if ($nav === "addition"): ?>active<?php endif; ?>">Addition</a>
+                <a href="./multiplication.php" class="<?php if ($nav === "multiplication"): ?>active<?php endif; ?>">Multiplication</a>
+                <a href="./sessionActuelle.php" class="<?php if ($nav === "sessionActuelle"): ?>active<?php endif; ?>">Session Actuelle</a>
+                <a href="./resetSessions.php" class="<?php if ($nav === "resetSessions"): ?>active<?php endif; ?>">Reset Sessions</a>
             </nav>
         </div>
     </header>
