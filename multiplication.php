@@ -3,25 +3,29 @@
     session_start();
 
 // 2. PREPARATION
+    if(!isset($_SESSION['sessionMultiplication'])){
+        $_SESSION['sessionMultiplication']['resultat'] = °;
+        $_SESSION['sessionMultiplication']['historique'] = 0;
+    };
     $title = "Multiplication";
     $nav = "multiplication";
-    if(isset($_SESSION['resultatMul'])){
-        $resultat = $_SESSION['resultatMul'];
+    if(isset($_SESSION['sessionMultiplication']['resultat'])){
+        $resultat = $_SESSION['sessionMultiplication']['resultat'];
     }else{
         $resultat = 0;
     }
     $historiqueResultatsMul = [];
-    if(isset($_SESSION['historiqueResultatsMul'])){
-        $historiqueResultatsMul = $_SESSION['historiqueResultatsMul'];
+    if(isset($_SESSION['sessionMultiplication']['historique'])){
+        $historiqueResultatsMul = $_SESSION['sessionMultiplication']['historique'];
     };
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             $resultat = $_POST['nbr1'] * $_POST['nbr2'];
-            $_SESSION['resultatMul'] = $resultat;
+            $_SESSION['sessionMultiplication']['resultat'] = $resultat;
             $historiqueResultatsMul[] = $resultat;
-            $_SESSION['historiqueResultatsMul'] = $historiqueResultatsMul;
+            $_SESSION['sessionMultiplication']['historique'] = $historiqueResultatsMul;
             header('Location: ./multiplication.php');
             exit;
         }else{
@@ -43,7 +47,7 @@
     <button type="submit">Calculer</button>
 
     Résultat = <?php echo $resultat ?>
-    
+
     Historique: 
 <?php 
 

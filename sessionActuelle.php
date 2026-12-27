@@ -11,20 +11,38 @@
 Session de Addition:
 <fieldset>
     <?php
-        var_dump($_SESSION['sessionAddition']['resultat']);
-        var_dump($_SESSION['sessionAddition']['historique']);
+        if(isset($_SESSION['sessionAddition']['historique'])){
+            var_dump($_SESSION['sessionAddition']['resultat']);
+            var_dump($_SESSION['sessionAddition']['historique']);
+        }else{
+            echo "Vide pour le moment";
+        };
     ?>
 </fieldset>
 
 Session de Soustraction:
 <fieldset>
     <?php
-        var_dump($_SESSION['sessionSoustraction']['resultat']);
-        var_dump($_SESSION['sessionSoustraction']['historique']);
+        if(isset($_SESSION['sessionSoustraction'])){
+            var_dump($_SESSION['sessionSoustraction']['resultat']);
+            var_dump($_SESSION['sessionSoustraction']['historique']);
+        }else{
+            echo "Vide pour le moment";
+        };
     ?>
 </fieldset>
 
-
+Session de Multiplication:
+<fieldset>
+    <?php
+        if(isset($_SESSION['sessionMultiplication'])){
+            var_dump($_SESSION['sessionMultiplication']['resultat']);
+            var_dump($_SESSION['sessionMultiplication']['historique']);
+        }else{
+            echo "Vide pour le moment";
+        };
+    ?>
+</fieldset>
 
 
 
