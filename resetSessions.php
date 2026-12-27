@@ -7,10 +7,7 @@
     $nav = "resetSessions";
 
 // 3. TRAITEMENT
-    if(isset($_POST['btnSessionsReset'])){
-        session_destroy();
-        echo '<script> alert("Sessions effacées avec succès!") </script>';
-    };
+
 // 4. AFFICHAGE
     require "./includes/header.php";
 ?>
@@ -32,4 +29,9 @@
 <?php
     require "./includes/footer.php";
 
+    // Placé ici pour avoir la page en fond du message, sinon le fond est tout noir.
+    if(isset($_POST['btnSessionsReset'])){
+        session_destroy();
+        echo '<script> alert("Sessions effacées avec succès!") </script>';
+    };
 ?>

@@ -12,14 +12,14 @@
     if(!isset($_SESSION['gifDivPar0'])){
         $_SESSION['gifDivPar0'] = false;
     };
-    if(isset($_SESSION['resultatDiv'])){
-        $resultat = $_SESSION['resultatDiv'];
+    if(isset($_SESSION['sessionDivision']['resultat'])){
+        $resultat = $_SESSION['sessionDivision']['resultat'];
     }else{
         $resultat = 0;
     };
     $historiqueResultatsDiv = [];
-    if(isset($_SESSION['historiqueResultatsDiv'])){
-        $historiqueResultatsDiv = $_SESSION['historiqueResultatsDiv'];
+    if(isset($_SESSION['sessionDivision']['historique'])){
+        $historiqueResultatsDiv = $_SESSION['sessionDivision']['historique'];
     };
 
 // 3. TRAITEMENT
@@ -27,17 +27,17 @@
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             if($_POST['nbr2'] != 0){
                 $resultat = $_POST['nbr1'] / $_POST['nbr2'];
-                $_SESSION['resultatDiv'] = $resultat;
+                $_SESSION['sessionDivision']['resultat'] = $resultat;
                 $historiqueResultatsDiv[] = $resultat;
                 $_SESSION['gifDivPar0'] = false;
-                $_SESSION['historiqueResultatsDiv'] = $historiqueResultatsDiv;
+                $_SESSION['sessionDivision']['historique'] = $historiqueResultatsDiv;
                 header('Location: ./division.php');
                 exit;
             }else{
                 $resultat = "Malheur à celui dont le coeur désire diviser par 0!";
-                $_SESSION['resultatDiv'] = $resultat;
+                $_SESSION['sessionDivision']['resultat'] = $resultat;
                 $historiqueResultatsDiv[] = "Blasphème";
-                $_SESSION['historiqueResultatsDiv'] = $historiqueResultatsDiv;
+                $_SESSION['sessionDivision']['historique'] = $historiqueResultatsDiv;
                 $_SESSION['gifDivPar0'] = true;
                 header('Location: ./division.php');
                 exit;
