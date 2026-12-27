@@ -19,6 +19,7 @@ Session de Addition:
         };
     ?>
 </fieldset>
+<br>
 
 Session de Soustraction:
 <fieldset>
@@ -31,6 +32,7 @@ Session de Soustraction:
         };
     ?>
 </fieldset>
+<br>
 
 Session de Multiplication:
 <fieldset>
@@ -43,7 +45,19 @@ Session de Multiplication:
         };
     ?>
 </fieldset>
+<br>
 
+Session de Division:
+<fieldset>
+    <?php
+        if(isset($_SESSION['sessionDivision'])){
+            var_dump($_SESSION['sessionDivision']['resultat']);
+            var_dump($_SESSION['sessionDivision']['historique']);
+        }else{
+            echo "Vide pour le moment";
+        };
+    ?>
+</fieldset>
 
 
 

@@ -3,6 +3,10 @@
     session_start();
 
 // 2. PREPARATION
+if(!isset($_SESSION['sessionDivision'])){
+    $_SESSION['sessionDivision']['resultat'] = 0;
+    $_SESSION['sessionDivision']['historique'] = [];
+};
     $title = "Division";
     $nav = "division";
     if(isset($_SESSION['resultatDiv'])){
