@@ -3,17 +3,20 @@
     session_start();
 
 // 2. PREPARATION
-if(!isset($_SESSION['sessionDivision'])){
-    $_SESSION['sessionDivision']['resultat'] = 0;
-    $_SESSION['sessionDivision']['historique'] = [];
-};
     $title = "Division";
     $nav = "division";
+    if(!isset($_SESSION['sessionDivision'])){
+        $_SESSION['sessionDivision']['resultat'] = 0;
+        $_SESSION['sessionDivision']['historique'] = [];
+    };
+    if(!isset($_SESSION['gifDivPar0'])){
+        $_SESSION['gifDivPar0'] = false;
+    };
     if(isset($_SESSION['resultatDiv'])){
         $resultat = $_SESSION['resultatDiv'];
     }else{
         $resultat = 0;
-    }
+    };
     $historiqueResultatsDiv = [];
     if(isset($_SESSION['historiqueResultatsDiv'])){
         $historiqueResultatsDiv = $_SESSION['historiqueResultatsDiv'];
@@ -50,10 +53,10 @@ if(!isset($_SESSION['sessionDivision'])){
 
 <form action="./division.php" method="post">
     <label for="nbr2">Premier nombre</label>
-    <input type="number" name="nbr1">
+    <input type="number" name="nbr1" step="any">
 
     <label for="nbr2">Second nombre</label>
-    <input type="number" name="nbr2">
+    <input type="number" name="nbr2" step="any">
 
     <button type="submit">Calculer</button>
 

@@ -39,10 +39,10 @@
 
 <form action="./addition.php" method="post">
     <label for="nbr2">Premier nombre</label>
-    <input type="number" name="nbr1">
+    <input type="number" name="nbr1" step="any">
 
     <label for="nbr2">Second nombre</label>
-    <input type="number" name="nbr2">
+    <input type="number" name="nbr2" step="any">
 
     <button type="submit">Calculer</button>
     

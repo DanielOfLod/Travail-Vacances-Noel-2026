@@ -4,8 +4,8 @@
 
 // 2. PREPARATION
     if(!isset($_SESSION['sessionMultiplication'])){
-        $_SESSION['sessionMultiplication']['resultat'] = °;
-        $_SESSION['sessionMultiplication']['historique'] = 0;
+        $_SESSION['sessionMultiplication']['resultat'] = 0;
+        $_SESSION['sessionMultiplication']['historique'] = [];
     };
     $title = "Multiplication";
     $nav = "multiplication";
@@ -39,10 +39,10 @@
 
 <form action="./multiplication.php" method="post">
     <label for="nbr2">Premier nombre</label>
-    <input type="number" name="nbr1">
+    <input type="number" name="nbr1" step="any">
 
     <label for="nbr2">Second nombre</label>
-    <input type="number" name="nbr2">
+    <input type="number" name="nbr2" step="any">
 
     <button type="submit">Calculer</button>
 
