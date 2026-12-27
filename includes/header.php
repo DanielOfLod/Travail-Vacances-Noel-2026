@@ -21,6 +21,7 @@
                 <a href="./login.php" class="<?php if ($nav === "login"): ?>active<?php endif; ?>">Login</a>
                 <a href="./profile.php" class="<?php if ($nav === "profile"): ?>active<?php endif; ?>">Profile</a>
                 <a href="./addition.php" class="<?php if ($nav === "addition"): ?>active<?php endif; ?>">Addition</a>
+                <a href="./soustraction.php" class="<?php if ($nav === "soustraction"): ?>active<?php endif; ?>">Soustraction</a>
                 <a href="./multiplication.php" class="<?php if ($nav === "multiplication"): ?>active<?php endif; ?>">Multiplication</a>
                 <a href="./division.php" class="<?php if ($nav === "division"): ?>active<?php endif; ?>">Division</a>
                 <a href="./sessionActuelle.php" class="<?php if ($nav === "sessionActuelle"): ?>active<?php endif; ?>">Session Actuelle</a>
