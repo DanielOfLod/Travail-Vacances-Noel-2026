@@ -3,25 +3,29 @@
     session_start();
 
 // 2. PREPARATION
+    if(!isset($_SESSION['sessionSoustraction'])){
+        $_SESSION['sessionSoustraction']['resultat'] = 0;
+        $_SESSION['sessionSoustraction']['historique'] = [];
+    };
     $title = "Soustraction";
     $nav = "soustraction";
-    if(isset($_SESSION['resultatSou'])){
-        $resultat = $_SESSION['resultatSou'];
+    if(isset($_SESSION['sessionSoustraction']['resultat'])){
+        $resultat = $_SESSION['sessionSoustraction']['resultat'];
     }else{
         $resultat = 0;
     }
     $historiqueResultatsSou = [];
-    if(isset($_SESSION['historiqueResultatsSou'])){
-        $historiqueResultatsSou = $_SESSION['historiqueResultatsSou'];
+    if(isset($_SESSION['sessionSoustraction']['historique'])){
+        $historiqueResultatsSou = $_SESSION['sessionSoustraction']['historique'];
     };
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             $resultat = $_POST['nbr1'] - $_POST['nbr2'];
-            $_SESSION['resultatSou'] = $resultat;
+            $_SESSION['sessionSoustraction']['resultat'] = $resultat;
             $historiqueResultatsSou[] = $resultat;
-            $_SESSION['historiqueResultatsSou'] = $historiqueResultatsSou;
+            $_SESSION['sessionSoustraction']['historique'] = $historiqueResultatsSou;
             header('Location: ./soustraction.php');
             exit;
         }else{

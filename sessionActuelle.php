@@ -16,6 +16,14 @@ Session de Addition:
     ?>
 </fieldset>
 
+Session de Soustraction:
+<fieldset>
+    <?php
+        var_dump($_SESSION['sessionSoustraction']['resultat']);
+        var_dump($_SESSION['sessionSoustraction']['historique']);
+    ?>
+</fieldset>
+
 
 
 
