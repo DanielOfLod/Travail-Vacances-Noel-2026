@@ -8,6 +8,9 @@
     $message = "";
 
 // 3. TRAITEMENT
+    if(!isset($_SESSION['connected'])){
+        $_SESSION['connected'] = false;
+    };
     if($_SESSION['connected'] == true){
         $message = "Bienvenue " . $_SESSION['nomUtilisateur'] . "!";
     }else{

@@ -7,6 +7,9 @@
     $nav = "logout";
 
 // 3. TRAITEMENT
+    if(!isset($_SESSION['connected'])){
+        $_SESSION['connected'] = false;
+    };
     if($_SESSION['connected'] == false){
         header("Location: ./login.php");
         exit;
@@ -36,5 +39,5 @@
 
 
 <?php 
-    require "./includes/footer.php"
+    require "./includes/footer.php";
 ?>
