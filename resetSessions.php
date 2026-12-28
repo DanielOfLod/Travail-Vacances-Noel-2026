@@ -5,11 +5,17 @@
 // 2. PREPARATION
     $title = "RESET";
     $nav = "resetSessions";
+    $message = "";
 
 // 3. TRAITEMENT
+    if(isset($_POST['btnSessionsReset'])){
+        session_destroy();
+        $message = "Sessions effacées avec succès!";
+    };
 
 // 4. AFFICHAGE
     require "./includes/header.php";
+
 ?>
 
 
@@ -18,6 +24,17 @@
     <button name="btnSessionsReset">Supprimer sessions</button>
 </form>
 
+<?php 
+    if($message != ""){ ?>
+        <dialog open>
+            <?php echo $message ?>
+            <form method="dialog">
+                <button>OK</button>
+            </form>
+        </dialog>
+    <?php
+    };
+?>
 
 
 
@@ -30,8 +47,5 @@
     require "./includes/footer.php";
 
     // Placé ici pour avoir la page en fond du message, sinon le fond est tout noir.
-    if(isset($_POST['btnSessionsReset'])){
-        session_destroy();
-        echo '<script> alert("Sessions effacées avec succès!") </script>';
-    };
+
 ?>
