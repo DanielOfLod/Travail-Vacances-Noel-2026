@@ -68,6 +68,9 @@ body {
                 text-decoration: underline;
                 color: color-mix(in srgb, var(--text-color) 20%, var(--accent-color-dark));
             }
+            .nonConnected{
+                filter: brightness(80%);
+            }
     }
 }
 

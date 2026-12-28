@@ -23,7 +23,9 @@
     echo $message;
 ?>
 
-
+<div>
+    <img src="./images/logo_profile.svg" alt="Logo Profil">
+</div>
 
 
 

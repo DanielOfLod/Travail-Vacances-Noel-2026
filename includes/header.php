@@ -28,7 +28,7 @@
                             <?php
                         };
                     ?>
-                <a href="./profile.php" class="<?php if ($nav === "profile"): ?>active<?php endif; ?>">Profile</a>
+                <a href="./profile.php" class="<?php if ($nav === "profile"): ?>active<?php endif; if($_SESSION['connected'] == false): ?>nonConnected<?php endif; ?>">Profile</a>
                 <a href="./addition.php" class="<?php if ($nav === "addition"): ?>active<?php endif; ?>">Addition</a>
                 <a href="./soustraction.php" class="<?php if ($nav === "soustraction"): ?>active<?php endif; ?>">Soustraction</a>
                 <a href="./multiplication.php" class="<?php if ($nav === "multiplication"): ?>active<?php endif; ?>">Multiplication</a>
