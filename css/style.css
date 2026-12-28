@@ -11,7 +11,7 @@ body {
 }
 
 :root{
-    --bg-color: #252525;
+    --bg-color: #bcbcbc;
     --bg-color-secondary: #454545;
 
     --text-color: #d1d1d1;
@@ -24,6 +24,11 @@ body {
 @font-face {
     font-family: "Veteran Typewriter";
     src: url("../fonts/veteran_typewriter.ttf");
+}
+
+@font-face {
+    font-family: "Spatoe Sans";
+    src: url(../fonts/UT\ Spatoe\ Sans\ Demo.ttf);
 }
 
 #accueil{
@@ -79,8 +84,31 @@ body {
 
 
 /* LOGIN */
+.fondLogin{
+    background-color: #454545;
+    height: 85dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .login{
-    /* background-color: red; */
-    width: 200px;
-    height: 200px;
+    width: 30dvw;
+    flex-shrink: 0;
+    height: 50dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-self: center;
+    align-items: center;
+    border-radius: 1.5rem;
+    background: #f9f9f9;
+    margin-block: 5%;
+    .loginForm{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10%;
+        color: rgb(0, 0, 0);
+        font-family: "Spatoe Sans";
+    }
 }

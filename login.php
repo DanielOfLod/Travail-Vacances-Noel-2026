@@ -31,23 +31,26 @@
     
 ?>
 
+<div class="fondLogin">
 <form action="./login.php" method="post" >
     <div class="login">
-        <label for="nomUtilisateur">Nom d'utilisateur</label>
-        <input type="text" class="loginUser" placeholder="Inserez votre nom utilisateur" name="nomUtilisateur">
-        
-        <label for="motDePasse">Mot de passe</label>
-        <input type="password" class="loginMDP" placeholder="Mot de passe" name="motDePasse">
-
-        <button type="submit" class="loginbBtnSubmit">Se Connecter</button>
-
-        <?php
-        echo $message;
-        ?>
+        <div class="loginForm">
+            <label for="nomUtilisateur">Nom d'utilisateur</label>
+            <input type="text" class="loginUser" placeholder="Inserez votre nom utilisateur" name="nomUtilisateur">
+            
+            <label for="motDePasse">Mot de passe</label>
+            <input type="password" class="loginMDP" placeholder="Mot de passe" name="motDePasse">
+            
+            <button type="submit" class="loginbBtnSubmit">Se Connecter</button>
+            
+            <?php
+            echo $message;
+            ?>
+        </div>
     </div>
 
 </form>
-
+</div>
 
 <?php
     require "./includes/footer.php"
