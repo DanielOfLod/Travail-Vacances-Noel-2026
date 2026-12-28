@@ -20,6 +20,7 @@
             <nav>
                 <a href="./index.php" class="<?php if ($nav === "accueil"): ?>active<?php endif; ?>">Accueil</a>
                 <a href="./login.php" class="<?php if ($nav === "login"): ?>active<?php endif; ?>">Login</a>
+                <a href="./logout.php" class="<?php if ($nav === "logout"): ?>active<?php endif; ?>">Logout</a>
                 <a href="./profile.php" class="<?php if ($nav === "profile"): ?>active<?php endif; ?>">Profile</a>
                 <a href="./addition.php" class="<?php if ($nav === "addition"): ?>active<?php endif; ?>">Addition</a>
                 <a href="./soustraction.php" class="<?php if ($nav === "soustraction"): ?>active<?php endif; ?>">Soustraction</a>
