@@ -27,7 +27,7 @@
 <?php 
     if($message != ""){ ?>
         <dialog open>
-            <?php echo $message ?>
+            <?php echo $message; ?>
             <form method="dialog">
                 <button>OK</button>
             </form>

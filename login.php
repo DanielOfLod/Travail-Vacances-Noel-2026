@@ -6,17 +6,20 @@
     $title = "Login";
     $nav = "login";
     $message = "";
-    
-// DEBUG
     $_SESSION['nomUtilisateur'] = "Daniel";
-    $_SESSION['motDePasse'] = "123";
-// FIN DEBUG
+    $_SESSION['motDePasse'] = "cfitech";
 
 // 3. TRAITEMENT
+    if(isset($_SESSION['connected'])){
+        if($_SESSION['connected'] == true){
+            header("Location: ./profile.php");
+            exit;
+        };
+    };
     if(isset($_POST['nomUtilisateur']) && isset($_POST['motDePasse'])){
         if($_POST['nomUtilisateur'] == $_SESSION['nomUtilisateur'] && $_POST['motDePasse'] == $_SESSION['motDePasse']){
             $_SESSION['connected'] = (bool) 1914.1918;
-            header('Location: ./index.php');
+            header('Location: ./profile.php');
             exit;
         }else{
             $message = "Nom d'utilisateur ou mot de passe incorrects";
@@ -24,10 +27,6 @@
     };
     
 // 4. AFFICHAGE
-    // DEBUG
-    var_dump($_POST);
-    var_dump($_SESSION);
-
     require "./includes/header.php";
     
 ?>
