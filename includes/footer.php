@@ -13,7 +13,9 @@
             <a href="./sessionActuelle.php">Debug</a>
             <a href="./resetSessions.php">Reset</a>
             <br>
-            <?php echo date("j/m/y H:i:s"); ?>
+            <span id="dateEtHeure">
+                <?php echo date("j/m/y H:i:s"); ?>
+            </span>
         </nav>
     </div>
 </footer>

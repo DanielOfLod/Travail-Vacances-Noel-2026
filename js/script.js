@@ -1,5 +1,14 @@
-const inputLoginUser = document.querySelector(".loginUser");
-const inputLoginMDP = document.querySelector(".loginMDP");
-const btnSeConnecter = document.querySelector(".loginBtnSubmit");
+// VARIABLES
+    const inputLoginUser = document.querySelector(".loginUser");
+    const inputLoginMDP = document.querySelector(".loginMDP");
+    const btnSeConnecter = document.querySelector(".loginBtnSubmit");
+    const date = document.querySelector("#dateEtHeure");
 
-console.log("ok");
+
+// TRAITEMENT
+    // Date et heure en temps réel
+    function actualiser(){
+        date.textContent = new Date().toLocaleString();
+    };
+    actualiser();
+    setInterval(actualiser, 1000);
