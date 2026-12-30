@@ -37,26 +37,31 @@
     require "./includes/header.php";
 ?>
 
-<form action="./multiplication.php" method="post">
-    <label for="nbr2">Premier nombre</label>
-    <input type="number" name="nbr1" step="any">
+<div class="calculateurs">
+    <div class="barre">
+        Multiplication
+    </div>
+    <form action="./multiplication.php" method="post">
+        <input type="number" name="nbr1" step="any">
+        <p> * </p>
+        <input type="number" name="nbr2" step="any">
 
-    <label for="nbr2">Second nombre</label>
-    <input type="number" name="nbr2" step="any">
+        <button type="submit">Calculer</button>
 
-    <button type="submit">Calculer</button>
+        <div class="affichage">
+            <p class="histCalc">Résultat:</p> <?php echo $resultat ?>
+            <br>
+            <p class="histCalc">Historique:</p>
+            <?php 
+                foreach($historiqueResultatsMul as $valeur){
+                    echo $valeur . "\n";    
+                    ?> <br> <?php
+                }
+            ?>
+        </div>
 
-    Résultat = <?php echo $resultat ?>
-
-    Historique: 
-<?php 
-
-foreach($historiqueResultatsMul as $valeur){
-    echo $valeur . "\n";    
-}
-
-?>
-</form>
+    </form>
+</div>
 
 
 

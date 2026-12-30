@@ -51,31 +51,36 @@
     require "./includes/header.php";
 ?>
 
-<form action="./division.php" method="post">
-    <label for="nbr2">Premier nombre</label>
-    <input type="number" name="nbr1" step="any">
+<div class="calculateurs">
+    <div class="barre">
+        Division
+    </div>
+    <form action="./division.php" method="post">
+        <input type="number" name="nbr1" step="any">
+        <p> / </p>
+        <input type="number" name="nbr2" step="any">
 
-    <label for="nbr2">Second nombre</label>
-    <input type="number" name="nbr2" step="any">
+        <button type="submit">Calculer</button>
 
-    <button type="submit">Calculer</button>
+        <div class="affichage">
+            <p class="histCalc">Résultat:</p> <?php echo $resultat ?>
+            <br>
+            <?php 
+                if($_SESSION['gifDivPar0'] == true){
+                    ?> <img src="./images/priest.gif" alt="Gif de prêtre" class="imgPretre"> <?php
+                }
+            ?>
+            <p class="histCalc">Historique:</p>
+            <?php 
+                foreach($historiqueResultatsDiv as $valeur){
+                    echo $valeur . "\n";    
+                    ?> <br> <?php
+                }
+            ?>
+        </div>
 
-    Résultat = <?php echo $resultat ?>
-    <?php 
-        if($_SESSION['gifDivPar0'] == true){
-            ?> <img src="./images/priest.gif" alt="Gif de prêtre"> <?php
-        }
-    ?>
-
-    Historique: 
-<?php 
-
-foreach($historiqueResultatsDiv as $valeur){
-    echo $valeur . "\n";    
-}
-
-?>
-</form>
+    </form>
+</div>
 
 
 
