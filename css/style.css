@@ -100,9 +100,11 @@ body {
     justify-content: center;
     justify-self: center;
     align-items: center;
+    border: 4px solid #d1d1d1;
     border-radius: 1.5rem;
-    background: #f9f9f9;
+    background: #dbdbdb;
     margin-block: 5%;
+    box-shadow: 0 0 10px 0 gray;
     .loginForm{
         display: flex;
         flex-direction: column;
