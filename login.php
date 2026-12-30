@@ -34,19 +34,18 @@
 <div class="fondLogin">
 <form action="./login.php" method="post" >
     <div class="login">
-        <div class="loginForm">
+            <h1>Log in</h1>
             <label for="nomUtilisateur">Nom d'utilisateur</label>
             <input type="text" class="loginUser" placeholder="Inserez votre nom utilisateur" name="nomUtilisateur">
             
             <label for="motDePasse">Mot de passe</label>
             <input type="password" class="loginMDP" placeholder="Mot de passe" name="motDePasse">
             
-            <button type="submit" class="loginbBtnSubmit">Se Connecter</button>
+            <button type="submit" class="loginBtnSubmit">Se Connecter</button>
             
             <?php
             echo $message;
             ?>
-        </div>
     </div>
 
 </form>

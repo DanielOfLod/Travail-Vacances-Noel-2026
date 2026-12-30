@@ -8,11 +8,12 @@ body {
     min-height: 100dvh;
     background-color: var(--bg-color);
     color: var(--text-color);
+    flex-grow: 1;
 }
 
 :root{
-    --bg-color: #bcbcbc;
-    --bg-color-secondary: #454545;
+    --bg-color: #e3e3e3;
+    --bg-color-secondary: #1a1a1b;
 
     --text-color: #d1d1d1;
     --text-color-dark: #838383;
@@ -32,25 +33,55 @@ body {
 }
 
 #accueil{
-    height: 300px;
+    height: 90dvh;
+    padding: 10% 10%;
     font-family: "Veteran Typewriter";
-    
-    img{
-        width: 100%;
-        margin: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    text-align: end;
+    h1{
+        margin-block: 10dvh;
+        text-shadow: 0 0 10px var(--accent-color-dark);
+    }
+    h3{
+        font-size: 1.5rem;
+        font-weight: normal;
+    }
+    p{
+        font-size: 1rem;
+        font-weight: normal;
+    }
+    img:first-child{
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        height: 100dvh;
+        min-width: 100dvw;
         filter: brightness(20%) blur(3px);
+        object-fit: cover;
+    }
+    img:nth-child(4){
+        margin-top: 5dvh;
+        z-index: 1;
+        width: 15dvw;
+        border-radius: 2rem;
+        filter: brightness(.5);
     }
 }
 
-.navbar{
+.hdr{
     height: 5rem;
-    padding: 0% 10%;
+    padding: 0% 2%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     /* DEBUG */
-    background-color: var(--accent-color);
-    
+    background: linear-gradient(black, transparent);
     nav{
         display: flex;
         justify-content: space-around;
@@ -79,13 +110,42 @@ body {
     }
 }
 
+.ftr{
+    height: 10dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color-secondary);
+    a{
+            font-size: 2rem;
+            flex-shrink: 0;
+            text-decoration: none;
+            font-family: 'Veteran Typewriter';
+            color: whitesmoke;
+            transition: .3s;
+            margin-inline: .5rem;
+        }
+            a:hover{
+                transform: scale(1.1);
+                color: var(--accent-color-dark);
+                transition: .3s;
+            }
+            .active{
+                text-decoration: underline;
+                color: color-mix(in srgb, var(--text-color) 20%, var(--accent-color-dark));
+            }
+            .nonConnected{
+                filter: brightness(80%);
+            }
+}
+
 
 
 
 
 /* LOGIN */
 .fondLogin{
-    background-color: #454545;
+    background-color: #1a1a1b;
     height: 85dvh;
     display: flex;
     justify-content: center;
@@ -94,23 +154,58 @@ body {
 .login{
     width: 30dvw;
     flex-shrink: 0;
-    height: 50dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     justify-self: center;
     align-items: center;
-    border: 4px solid #d1d1d1;
+    border: 4px solid #2c2c2c;
     border-radius: 1.5rem;
-    background: #dbdbdb;
+    background: #000000;
     margin-block: 5%;
-    box-shadow: 0 0 10px 0 gray;
-    .loginForm{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10%;
-        color: rgb(0, 0, 0);
-        font-family: "Spatoe Sans";
+    box-shadow: 0 0 10px 0 rgb(45, 45, 45);
+    gap: 1rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 20% 15%;
+    h1{
+        color: var(--accent-color);
+        font-size: 5rem;
+        text-align: center;
+        text-shadow: 0 0 10px var(--accent-color-dark);
     }
+    label{
+        align-self: start;
+        font-weight: 700;
+        color: #d6d6d6;
+    }
+    input{
+        width: 100%;
+        height: 3rem;
+        font-size: 1rem;
+        border-radius: .5rem;
+        border: none;
+        margin-bottom: 10%;
+        padding: 3%;
+    }
+    .loginBtnSubmit{
+        width: 100%;
+        padding: 5% 0;
+        border: none;
+        border-radius: .3rem;
+        background: linear-gradient(#fc8600, #ffa200);
+        color: rgb(255, 255, 255);
+        font-weight: 700;
+        font-size: x-large;
+        transition: .5s;
+    }
+        .loginBtnSubmit:hover{
+            transform: scale(1.05);
+            transition: .5s;
+            box-shadow: 0 3px 10px 0 var(--accent-color-dark);
+        }
+        .loginBtnSubmit:active{
+            transform: scale(1.02);
+            transition: .1s;
+            background-color: #ae4900;
+        }
 }

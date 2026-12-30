@@ -13,7 +13,7 @@
 </head>
 <body>
     <header>
-        <div class="navbar">
+        <div class="hdr">
             <div class="logo">
 
             </div>

@@ -4,7 +4,7 @@
 
 
 <footer>
-    <div class="navbar">
+    <div class="ftr">
         <div class="logo">
 
         </div>
