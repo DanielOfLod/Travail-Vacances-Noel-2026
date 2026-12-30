@@ -221,6 +221,7 @@ footer{
         }
 }
 
+/* CALCULATEURS */
 .calculateurs{
     width: 30dvw;
     display: flex;
@@ -261,6 +262,12 @@ footer{
             font-weight: 700;
             padding: 2%;
         }
+            button:hover{
+                transform: scale(1.05);
+                filter: brightness(150%);
+                box-shadow: 0 0 5px var(--calculateur-color);
+                transition: .3s;
+            }
         .affichage{
             background-color: var(--bg-color);
             border-radius: .5rem;
