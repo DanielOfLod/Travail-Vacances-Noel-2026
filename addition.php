@@ -49,7 +49,7 @@
         <button type="submit">Calculer</button>
 
         <div class="affichage">
-            <p class="histCalc">Résultat:</p> <?php echo $resultat ?>
+            <p class="histCalc">Résultat: <?php echo $resultat ?></p>
             <br>
             <p class="histCalc">Historique:</p>
             <?php 
