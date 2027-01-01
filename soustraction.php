@@ -18,11 +18,13 @@
     if(isset($_SESSION['sessionSoustraction']['historique'])){
         $historiqueResultatsSou = $_SESSION['sessionSoustraction']['historique'];
     };
+    
+    require "./functions/functionsMath.php";
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
-            $resultat = $_POST['nbr1'] - $_POST['nbr2'];
+            $resultat = soustraction($_POST['nbr1'], $_POST['nbr2']);
             $_SESSION['sessionSoustraction']['resultat'] = $resultat;
             $historiqueResultatsSou[] = $resultat;
             $_SESSION['sessionSoustraction']['historique'] = $historiqueResultatsSou;
@@ -32,6 +34,7 @@
             $resultat = "Erreur";
         };
     };
+    
 
 // 4. AFFICHAGE
     require "./includes/header.php";

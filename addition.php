@@ -18,11 +18,13 @@
     if(isset($_SESSION['sessionAddition']['historique'])){
         $historiqueResultatsAdd = $_SESSION['sessionAddition']['historique'];
     };
+    
+    require "./functions/functionsMath.php";
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
-            $resultat = $_POST['nbr1'] + $_POST['nbr2'];
+            $resultat = addition($_POST['nbr1'], $_POST['nbr2']);
             $_SESSION['sessionAddition']['resultat'] = $resultat;
             $historiqueResultatsAdd[] = $resultat;
             $_SESSION['sessionAddition']['historique'] = $historiqueResultatsAdd;

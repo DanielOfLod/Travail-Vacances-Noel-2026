@@ -22,11 +22,13 @@
         $historiqueResultatsDiv = $_SESSION['sessionDivision']['historique'];
     };
 
+    require "./functions/functionsMath.php";
+
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
         if(is_numeric($_POST['nbr1']) && is_numeric($_POST['nbr2'])){
             if($_POST['nbr2'] != 0){
-                $resultat = $_POST['nbr1'] / $_POST['nbr2'];
+                $resultat = division($_POST['nbr1'], $_POST['nbr2']);
                 $_SESSION['sessionDivision']['resultat'] = $resultat;
                 $historiqueResultatsDiv[] = $resultat;
                 $_SESSION['gifDivPar0'] = false;
