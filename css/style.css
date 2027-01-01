@@ -34,8 +34,8 @@ body {
 }
 
 @font-face {
-    font-family: "Spatoe Sans";
-    src: url(../fonts/UT\ Spatoe\ Sans\ Demo.ttf);
+    font-family: "1980 Digital";
+    src: url(../fonts/1980\ Digital.ttf);
 }
 
 #accueil{
@@ -53,6 +53,8 @@ body {
     h1{
         margin-block: 10dvh;
         text-shadow: 0 2px 15px var(--calculateur-color);
+        font-family: "1980 Digital";
+        font-size: 7rem;
     }
     h3{
         font-size: 1.5rem;
@@ -312,6 +314,7 @@ footer{
             border-radius: 50%;
             width: clamp(5rem, 40%, 10rem);
             aspect-ratio: 1/1;
+            box-shadow: 0 0 10px 0 var(--calculateur-color);
         }
         .profileCardHist{
             width: 90%;
@@ -334,6 +337,12 @@ footer{
 
 
 /* CALCULATEURS */
+.imageOperation{
+    width: 15%;
+}
+.signeEgal{
+    width: 10%;
+}
 .menuCalc{
     button{
         border: none;

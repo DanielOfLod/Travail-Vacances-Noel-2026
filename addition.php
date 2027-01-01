@@ -52,13 +52,13 @@
     </div>
     <form action="./addition.php" method="post">
         <input type="number" name="nbr1" step="any">
-        <p> + </p>
+        <img src="./images/Plus_sign.svg" alt="Signe addition" class="imageOperation">
         <input type="number" name="nbr2" step="any">
 
         <button type="submit">Calculer</button>
 
         <div class="affichage">
-            <p class="histCalc">Résultat: <?php echo $resultat ?></p>
+                        <p class="histCalc">Résultat <img src="./images/Equal_sign.svg" alt="Signe 'égal'" class="signeEgal"> <?php echo $resultat ?> </p>
             <br>
             <p class="histCalc">Historique:</p>
             <?php 
