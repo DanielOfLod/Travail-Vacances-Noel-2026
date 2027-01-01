@@ -18,6 +18,9 @@
         exit;
     };
 
+    require "./functions/functionsMath.php";
+    
+
 // 4. AFFICHAGE
     require "./includes/header.php";
     echo $message;
@@ -33,8 +36,9 @@
             <img src="./images/logo_profile.svg" alt="Logo Profile">
         </div>
         <h3> <?php echo $_SESSION['nomUtilisateur'] ?> </h3>
-        <h4>Nombre de calculs effectués</h4>
-        
+        <div class="profileCardHist">
+            <h4>Nombre de calculs effectués: <?php echo $_SESSION['compteurOperations'] ?> </h4>
+        </div>
     </div>
 </div>
 

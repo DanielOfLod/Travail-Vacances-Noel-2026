@@ -43,9 +43,11 @@
             
             <button type="submit" class="loginBtnSubmit">Se Connecter</button>
             
-            <?php
-            echo $message;
-            ?>
+            <p>
+                <?php
+                echo $message;
+                ?>
+            </p>
     </div>
 
 </form>

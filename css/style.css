@@ -232,6 +232,10 @@ footer{
             transition: .1s;
             background-color: #ae4900;
         }
+    p{
+        color: white;
+        font-style: italic;
+    }
 }
 
 
@@ -267,6 +271,12 @@ footer{
             border-radius: 50%;
             width: clamp(5rem, 40%, 10rem);
             aspect-ratio: 1/1;
+        }
+        .profileCardHist{
+            width: 90%;
+            background-color: rgb(213, 213, 213);
+            border-radius: 15px;
+            padding: 1% 2%;
         }
         h3{
             text-align: center;
