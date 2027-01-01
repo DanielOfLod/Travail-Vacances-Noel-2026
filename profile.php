@@ -23,8 +23,19 @@
     echo $message;
 ?>
 
-<div>
-    <img src="./images/logo_profile.svg" alt="Logo Profil">
+<div class="profileInfos">
+
+    <div class="partieHaut">
+
+    </div>
+    <div class="partieBas">
+        <div class="profileCardLogo">
+            <img src="./images/logo_profile.svg" alt="Logo Profile">
+        </div>
+        <h3> <?php echo $_SESSION['nomUtilisateur'] ?> </h3>
+        <h4>Nombre de calculs effectués</h4>
+        
+    </div>
 </div>
 
 

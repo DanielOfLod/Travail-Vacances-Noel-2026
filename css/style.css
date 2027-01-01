@@ -87,7 +87,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
     /* DEBUG */
     background: var(--calculateur-color);
     position: sticky;
@@ -232,6 +233,48 @@ footer{
             background-color: #ae4900;
         }
 }
+
+
+/* PROFILE */
+.profileInfos{
+    align-self: center;
+    justify-self: center;
+    background-color: var(--calculateur-color);
+    border-radius: 15px;
+    height: 40dvh;
+    width: 30dvw;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px 0 #8e8e8e;
+    .partieHaut{
+        padding: 5% 10%;
+        height: 30%;
+    }
+    .partieBas{
+        padding: 30% 10%;
+        background-color: white;
+        height: 70%;
+        border-radius: 0 0 15px 15px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        .profileCardLogo{
+            position: absolute;
+            top: -30%;
+            justify-self: center;
+            background-color: rgb(203, 162, 100);
+            border-radius: 50%;
+            width: clamp(5rem, 40%, 10rem);
+            aspect-ratio: 1/1;
+        }
+        h3{
+            text-align: center;
+            font-size: 1.5rem;
+        }
+    }
+}
+
 
 /* CALCULATEURS */
 .calculateurs{
