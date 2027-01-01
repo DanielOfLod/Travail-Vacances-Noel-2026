@@ -19,23 +19,34 @@
 ?>
 
 
-<form action="./resetSessions.php" method="post">
-    Voulez-vous effacer toutes les sessions en cours?
-    <button name="btnSessionsReset">Supprimer sessions</button>
-</form>
+<div class="resetSessionsCard">
 
-<?php 
-    if($message != ""){ ?>
-        <dialog open>
-            <?php echo $message; ?>
-            <form method="dialog">
-                <button>OK</button>
-            </form>
-        </dialog>
-    <?php
-    };
-?>
+    <div class="card">
 
+        <form action="./resetSessions.php" method="post">
+            Voulez-vous effacer toutes les sessions en cours?
+            <button name="btnSessionsReset">Supprimer sessions</button>
+        </form>
+
+    </div>
+
+    <div class="messageReset">
+
+        <?php 
+            if($message != ""){ ?>
+                <dialog open>
+                    <?php echo $message; ?>
+                    <form method="dialog">
+                        <button>OK</button>
+                    </form>
+                </dialog>
+            <?php
+            };
+        ?>
+
+    </div>
+
+</div>
 
 
 
