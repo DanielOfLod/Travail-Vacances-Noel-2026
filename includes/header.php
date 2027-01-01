@@ -15,7 +15,7 @@
     <header>
         <div class="hdr">
             <div class="logo">
-
+                <img src="./images/Logo_pi.jpg" alt="Logo Pi">
             </div>
             <nav>
                 <a href="./index.php" class="<?php if ($nav === "accueil"): ?>active<?php endif; ?>">Accueil</a>
