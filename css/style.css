@@ -259,7 +259,9 @@ footer{
     .partieHaut{
         padding: 5% 10%;
         height: 30%;
-        background-image: url();
+        background-image: url(../images/image_card_profile.jpg);
+        border-radius: 15px 15px 0 0;
+        filter: brightness(50%);
     }
     .partieBas{
         padding: 30% 10%;
