@@ -294,6 +294,19 @@ footer{
     }
 }
 
+/* SESSION ACTUELLE */
+.sessionActuelle{
+    padding: 1% 2%;
+    font-weight: 700;
+    font-size: 1.5rem;
+    fieldset{
+        border: none;
+        border-radius: 15px;
+        background-color: #c8c8c8;
+        padding: 1% 2%;
+        color: rgb(91, 91, 91);
+    }
+}
 
 /* RESET SESSIONS */
 .resetSessionsCard{
