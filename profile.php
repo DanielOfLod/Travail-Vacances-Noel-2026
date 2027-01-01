@@ -28,7 +28,7 @@
 <div class="profileInfos">
 
     <div class="partieHaut">
-        
+
     </div>
     <div class="partieBas">
         <div class="profileCardLogo">
@@ -42,6 +42,10 @@
         <h3> <?php echo $_SESSION['nomUtilisateur'] ?> </h3>
         <div class="profileCardHist">
             <h4>Nombre de calculs effectués: <?php echo $_SESSION['compteurOperations'] ?> </h4>
+            <br>
+            <?php if($_SESSION['nbrBlasph'] > 0){ ?>
+                <h4>A tenté de diviser par "0": <span style="font-size: 1.5rem; color: #ff0800";><?php echo $_SESSION['nbrBlasph'] ?> fois</span>, pas bien! </h4>
+            <?php }; ?>
         </div>
     </div>
 </div>

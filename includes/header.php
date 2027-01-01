@@ -5,11 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
     <title> <?php echo $title ?> </title>
+    
+    <!-- TRAITEMENT PHP -->
     <?php
         if(!isset($_SESSION['connected'])){
             $_SESSION['connected'] = false;
         };
+        if(!isset($_SESSION['nbrBlasph'])){
+            $_SESSION['nbrBlasph'] = 0;
+        }
     ?>
+    
 </head>
 <body>
     <header>

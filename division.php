@@ -42,6 +42,7 @@
                 header('Location: ./division.php');
                 exit;
             }else{
+                $_SESSION['nbrBlasph']++;
                 $resultat = "Malheur à celui dont le coeur désire diviser par 0!";
                 $_SESSION['sessionDivision']['resultat'] = $resultat;
                 $historiqueResultatsDiv[] = "Blasphème";

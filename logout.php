@@ -24,10 +24,12 @@
     require "./includes/header.php";
 ?>
 
-<form action="./logout.php" method="post">
-    Se déconnecter?
-    <button type="submit" name="btnDeconnexion">Déconnecter</button>
-</form>
+<div class="logoutForm">
+    <form action="./logout.php" method="post">
+        Se déconnecter?
+        <button type="submit" name="btnDeconnexion">Déconnecter</button>
+    </form>
+</div>
 
 
 
