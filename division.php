@@ -1,6 +1,11 @@
 <?php
 // 1. INITIALISATION
     session_start();
+    if($_SESSION['connected'] == false){
+        header("Location: ./login.php");
+        exit;
+    };
+
 
 // 2. PREPARATION
     $title = "Division";
@@ -23,6 +28,7 @@
     };
 
     require "./functions/functionsMath.php";
+
 
 // 3. TRAITEMENT
     if(isset($_POST['nbr1']) && isset($_POST['nbr2'])){
@@ -48,6 +54,7 @@
             $resultat = "Erreur";
         };
     };
+
 
 // 4. AFFICHAGE
     require "./includes/header.php";
