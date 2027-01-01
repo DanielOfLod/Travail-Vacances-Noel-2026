@@ -35,15 +35,17 @@
                     ?>
                 <a href="./profile.php" class="<?php if ($nav === "profile"): ?>active<?php endif; if($_SESSION['connected'] == false): ?>nonConnected<?php endif; ?>">Profile</a>
                 
-                <div class="menuCalc">
-                    <button> <a> <strong>Calculatrice</strong></a> </button>
-                    <div class="sousMenu">
-                        <a href="./addition.php" class="<?php if ($nav === "addition"): ?>active<?php endif; ?>">Addition</a>
-                        <a href="./soustraction.php" class="<?php if ($nav === "soustraction"): ?>active<?php endif; ?>">Soustraction</a>
-                        <a href="./multiplication.php" class="<?php if ($nav === "multiplication"): ?>active<?php endif; ?>">Multiplication</a>
-                        <a href="./division.php" class="<?php if ($nav === "division"): ?>active<?php endif; ?>">Division</a>
+                <?php if($_SESSION['connected'] == true){ ?>
+                    <div class="menuCalc">
+                        <button> <a> <strong>Calculatrice</strong></a> </button>
+                        <div class="sousMenu">
+                            <a href="./addition.php" class="<?php if ($nav === "addition"): ?>active<?php endif; ?>">Addition</a>
+                            <a href="./soustraction.php" class="<?php if ($nav === "soustraction"): ?>active<?php endif; ?>">Soustraction</a>
+                            <a href="./multiplication.php" class="<?php if ($nav === "multiplication"): ?>active<?php endif; ?>">Multiplication</a>
+                            <a href="./division.php" class="<?php if ($nav === "division"): ?>active<?php endif; ?>">Division</a>
+                        </div>
                     </div>
-                </div>
+                <?php }; ?>
                 
                 <a href="./sessionActuelle.php" class="<?php if ($nav === "sessionActuelle"): ?>active<?php endif; ?>">Session Actuelle</a>
                 <a href="./resetSessions.php" class="<?php if ($nav === "resetSessions"): ?>active<?php endif; ?>">Reset Sessions</a>
