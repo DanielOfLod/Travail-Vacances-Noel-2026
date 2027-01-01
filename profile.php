@@ -23,18 +23,22 @@
 
 // 4. AFFICHAGE
     require "./includes/header.php";
-    echo $message;
 ?>
 
 <div class="profileInfos">
 
     <div class="partieHaut">
-
+        
     </div>
     <div class="partieBas">
         <div class="profileCardLogo">
             <img src="./images/logo_profile.svg" alt="Logo Profile">
         </div>
+        <p>
+            <?php 
+                echo $message;
+            ?>
+        </p>
         <h3> <?php echo $_SESSION['nomUtilisateur'] ?> </h3>
         <div class="profileCardHist">
             <h4>Nombre de calculs effectués: <?php echo $_SESSION['compteurOperations'] ?> </h4>

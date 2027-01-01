@@ -93,6 +93,7 @@ body {
     background: var(--calculateur-color);
     position: sticky;
     top: 0;
+    z-index: 100;
     .logo{
         img{
             width: 4.5rem;
@@ -104,6 +105,12 @@ body {
         display: flex;
         justify-content: space-around;
         /* background-color: red; */
+        details{
+            summary{
+                color: white;
+                text-decoration: none;
+            }
+        }
         a{
             font-size: 1.2rem;
             flex-shrink: 0;
@@ -168,7 +175,7 @@ footer{
 
 /* LOGIN */
 .fondLogin{
-    background-color: #181818;
+    background-color: #121510;
     height: 85dvh;
     display: flex;
     justify-content: center;
@@ -242,7 +249,7 @@ footer{
 /* PROFILE */
 .profileInfos{
     align-self: center;
-    justify-self: center;
+    margin-block: auto;
     background-color: var(--calculateur-color);
     border-radius: 15px;
     height: 40dvh;
@@ -252,6 +259,7 @@ footer{
     .partieHaut{
         padding: 5% 10%;
         height: 30%;
+        background-image: url();
     }
     .partieBas{
         padding: 30% 10%;
@@ -278,6 +286,10 @@ footer{
             border-radius: 15px;
             padding: 1% 2%;
         }
+        p{
+            font-weight: 700;
+            color: #6d806b;
+        }
         h3{
             text-align: center;
             font-size: 1.5rem;
@@ -287,6 +299,40 @@ footer{
 
 
 /* CALCULATEURS */
+.menuCalc{
+    button{
+        border: none;
+        background-color: transparent;
+    }
+    .sousMenu{
+        display: none;
+        
+    }
+
+}
+.sousMenuVisible{
+    .sousMenu{
+        display: block;
+        background-color: var(--calculateur-color);
+        border-radius: 15px;
+        border: 3px solid #2f4332;
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        padding: 1% 2%;
+        box-shadow: 0 0 10px 0 var(--calculateur-color);
+        top: 4rem; 
+        a{
+            font-size: 1.5rem;
+        }
+            a:nth-child(odd){
+                color: #8da29a;
+            }
+            a:nth-child(odd):hover{
+                color: #2a492e;
+            }
+    }
+}
 .calculateurs{
     width: 30dvw;
     display: flex;
