@@ -34,6 +34,15 @@
             $_SESSION['sessionMultiplication']['resultat'] = $resultat;
             $historiqueResultatsMul[] = $resultat;
             $_SESSION['sessionMultiplication']['historique'] = $historiqueResultatsMul;
+            $calcul = [
+                'nom' => "multiplication",
+                'signe' => "fois",
+                'n1' => $_POST['nbr1'],
+                'n2' => $_POST['nbr2'],
+                'resultat' => $resultat
+            ];
+            $_SESSION['histProfile'][] = $calcul;
+            $_SESSION['dernieresOperations'][$calcul['nom']] = $calcul;
             header('Location: ./multiplication.php');
             exit;
         }else{

@@ -34,6 +34,15 @@
             $_SESSION['sessionSoustraction']['resultat'] = $resultat;
             $historiqueResultatsSou[] = $resultat;
             $_SESSION['sessionSoustraction']['historique'] = $historiqueResultatsSou;
+            $calcul = [
+                'nom' => "soustraction",
+                'signe' => "moins",
+                'n1' => $_POST['nbr1'],
+                'n2' => $_POST['nbr2'],
+                'resultat' => $resultat
+            ];
+            $_SESSION['histProfile'][] = $calcul;
+            $_SESSION['dernieresOperations'][$calcul['nom']] = $calcul;
             header('Location: ./soustraction.php');
             exit;
         }else{

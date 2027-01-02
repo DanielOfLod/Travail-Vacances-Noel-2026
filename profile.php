@@ -46,6 +46,16 @@
             <?php if($_SESSION['nbrBlasph'] > 0){ ?>
                 <h4>- A tenté de diviser par "0": <span style="font-size: 1.5rem; color: #ff0800";><?php echo $_SESSION['nbrBlasph'] ?> fois</span>, pas bien! </h4>
             <?php }; ?>
+            <?php
+                if(isset($_SESSION['dernieresOperations'])){
+                    foreach($_SESSION['dernieresOperations'] as $operation){
+                        echo "Votre dernière " . $operation['nom'] . " faite est : " . $operation['n1'] . " " . $operation['signe'] . " " . $operation['n2'] . " donne " . $operation['resultat'];
+                        ?> <br><br><?php
+                    };
+                };
+            ?>
+            <h4>Historique:</h4>
+
         </div>
     </div>
 </div>

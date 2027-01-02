@@ -14,11 +14,20 @@
     };
     $title = "Addition";
     $nav = "addition";
+    if(!isset($_SESSION['histProfileAdd'])){
+        $_SESSION['histProfileAdd'] = [];
+    };
+    if(!isset($_SESSION['histProfile'])){
+        $_SESSION['histProfile'] = [];
+    };
     if(isset($_SESSION['sessionAddition']['resultat'])){
         $resultat = $_SESSION['sessionAddition']['resultat'];
+
     }else{
         $resultat = 0;
-    }
+    };
+
+
     $historiqueResultatsAdd = [];
     if(isset($_SESSION['sessionAddition']['historique'])){
         $historiqueResultatsAdd = $_SESSION['sessionAddition']['historique'];
@@ -34,6 +43,15 @@
             $_SESSION['sessionAddition']['resultat'] = $resultat;
             $historiqueResultatsAdd[] = $resultat;
             $_SESSION['sessionAddition']['historique'] = $historiqueResultatsAdd;
+            $calcul = [
+                'nom' => "addition",
+                'signe' => "plus",
+                'n1' => $_POST['nbr1'],
+                'n2' => $_POST['nbr2'],
+                'resultat' => $resultat
+            ];
+            $_SESSION['histProfile'][] = $calcul;
+            $_SESSION['dernieresOperations'][$calcul['nom']] = $calcul;
             header('Location: ./addition.php');
             exit;
         }else{
@@ -58,12 +76,12 @@
         <button type="submit">Calculer</button>
 
         <div class="affichage">
-                        <p class="histCalc">Résultat <img src="./images/Equal_sign.svg" alt="Signe 'égal'" class="signeEgal"> <?php echo $resultat ?> </p>
+                        <p class="histCalc">Résultat <img src="./images/Equal_sign.svg" alt="Signe 'égal'" class="signeEgal"> <?php echo $resultat; ?> </p>
             <br>
             <p class="histCalc">Historique:</p>
             <?php 
                 foreach($historiqueResultatsAdd as $valeur){
-                    echo $valeur . "\n";    
+                    echo $valeur . "\n";
                     ?> <br> <?php
                 }
             ?>

@@ -341,7 +341,7 @@ footer{
     width: 15%;
 }
 .signeEgal{
-    width: 10%;
+    width: 5%;
 }
 .menuCalc{
     button{
@@ -409,6 +409,7 @@ footer{
             border: none;
             margin-inline: 2%;
             border-radius: .5rem;
+            font-size: 2rem;
         }
         button{
             border: none;

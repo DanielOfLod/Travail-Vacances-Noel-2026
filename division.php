@@ -39,6 +39,15 @@
                 $historiqueResultatsDiv[] = $resultat;
                 $_SESSION['gifDivPar0'] = false;
                 $_SESSION['sessionDivision']['historique'] = $historiqueResultatsDiv;
+                $calcul = [
+                    'nom' => "division",
+                    'signe' => "divisé par",
+                    'n1' => $_POST['nbr1'],
+                    'n2' => $_POST['nbr2'],
+                    'resultat' => $resultat
+                ];
+                $_SESSION['histProfile'][] = $calcul;
+                $_SESSION['dernieresOperations'][$calcul['nom']] = $calcul;
                 header('Location: ./division.php');
                 exit;
             }else{
@@ -48,6 +57,15 @@
                 $historiqueResultatsDiv[] = "Blasphème";
                 $_SESSION['sessionDivision']['historique'] = $historiqueResultatsDiv;
                 $_SESSION['gifDivPar0'] = true;
+                $calcul = [
+                    'nom' => "division",
+                    'signe' => "divisé par",
+                    'n1' => $_POST['nbr1'],
+                    'n2' => $_POST['nbr2'],
+                    'resultat' => "Impossible"
+                ];
+                $_SESSION['histProfile'][] = $calcul;
+                $_SESSION['dernieresOperations'][$calcul['nom']] = $calcul;
                 header('Location: ./division.php');
                 exit;
             };

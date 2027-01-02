@@ -7,6 +7,10 @@
     
     const sousMenuCalc = document.querySelector(".menuCalc");
 
+
+
+
+
 // TRAITEMENT
     // Sous menu onglet Calculatrice
     sousMenuCalc.addEventListener("click", (e) => {
