@@ -50,7 +50,9 @@
             <?php
                 if(isset($_SESSION['dernieresOperations'])){
                     foreach($_SESSION['dernieresOperations'] as $operation){
-                        echo "Votre dernière " . $operation['nom'] . " faite est : " . $operation['n1'] . " " . $operation['signe'] . " " . $operation['n2'] . " donne " . $operation['resultat'];
+                        echo "Votre dernière " . $operation['nom'] . " faite est :" ;
+                        ?> <br> <?php
+                        echo $operation['n1'] . " " . $operation['signe'] . " " . $operation['n2'] . " donne " . $operation['resultat'];
                         ?> <br><br><?php
                     };
                 };
