@@ -285,10 +285,9 @@ footer{
 /* PROFILE */
 .profileInfos{
     align-self: center;
-    margin-block: auto;
+    margin-block: 2%;
     background-color: var(--calculateur-color);
     border-radius: 15px;
-    width: 30dvw;
     flex-shrink: 0;
     box-shadow: 0 2px 10px 0 #8e8e8e;
     .partieHaut{
@@ -306,9 +305,11 @@ footer{
         flex-direction: column;
         justify-content: space-around;
         align-items: center;
+        gap: 2rem;
         .profileCardLogo{
             position: absolute;
-            top: -30%;
+            top: 0;
+            transform: translateY(-50%);
             justify-self: center;
             background-color: rgb(203, 162, 100);
             border-radius: 50%;
@@ -317,19 +318,29 @@ footer{
             box-shadow: 0 0 10px 0 var(--calculateur-color);
         }
         .profileCardHist{
-            width: 90%;
             background-color: rgb(213, 213, 213);
             border-radius: 15px;
-            padding: 1% 2%;
+            padding: 3% 5%;
             color: #5a5a5a;
+        }
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .8rem;
+        }
+        th, td{
+            padding: .3rem;
+            text-align: center;
+            border-bottom: 1px solid #8e8e8e;
         }
         p{
             font-weight: 700;
             color: #6d806b;
+            font-size: 1.3rem;
         }
         h3{
             text-align: center;
-            font-size: 1.5rem;
+            font-size: 3rem;
             color: #176421;
         }
     }
@@ -445,6 +456,7 @@ footer{
     }
 }
 
+
 /* SESSION ACTUELLE */
 .sessionActuelle{
     padding: 1% 2%;
@@ -458,6 +470,7 @@ footer{
         color: rgb(91, 91, 91);
     }
 }
+
 
 /* RESET SESSIONS */
 .resetSessionsCard{

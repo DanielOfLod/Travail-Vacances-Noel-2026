@@ -34,18 +34,19 @@
         <div class="profileCardLogo">
             <img src="./images/logo_profile.svg" alt="Logo Profile">
         </div>
+        <h3> <?php echo $_SESSION['nomUtilisateur'] ?> </h3>
         <p>
             <?php 
                 echo $message;
             ?>
         </p>
-        <h3> <?php echo $_SESSION['nomUtilisateur'] ?> </h3>
         <div class="profileCardHist">
             <h4>- Nombre de calculs effectués: <?php echo $_SESSION['compteurOperations'] ?> </h4>
             <br>
             <?php if($_SESSION['nbrBlasph'] > 0){ ?>
-                <h4>- A tenté de diviser par "0": <span style="font-size: 1.5rem; color: #ff0800";><?php echo $_SESSION['nbrBlasph'] ?> fois</span>, pas bien! </h4>
+                <h4>- A tenté de diviser par zéro: <span style="font-size: 1.5rem; color: #ff0800";><?php echo $_SESSION['nbrBlasph'] ?> fois</span>, pas bien! </h4>
             <?php }; ?>
+            <br>
             <?php
                 if(isset($_SESSION['dernieresOperations'])){
                     foreach($_SESSION['dernieresOperations'] as $operation){
@@ -55,7 +56,24 @@
                 };
             ?>
             <h4>Historique:</h4>
-
+            <table>
+                <tr>
+                    <th>Opération</th>
+                    <th>Nombre 1</th>
+                    <th>Nombre 2</th>
+                    <th>Résultat</th>
+                </tr>
+                <?php
+                    if(isset($_SESSION['histProfile'])){
+                        foreach($_SESSION['histProfile'] as $calcul){ ?>
+                        <tr>
+                            <td><?php echo $calcul['nom']; ?></td>
+                            <td><?php echo $calcul['n1']; ?></td>
+                            <td><?php echo $calcul['n2']; ?></td>
+                            <td><?php echo $calcul['resultat']; ?></td>
+                        </tr>
+                <?php }; }; ?> 
+            </table>
         </div>
     </div>
 </div>
